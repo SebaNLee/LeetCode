@@ -15,64 +15,64 @@
  *
  * Given a string s containing just the characters '(', ')', '{', '}', '[' and
  * ']', determine if the input string is valid.
- * 
+ *
  * An input string is valid if:
- * 
- * 
+ *
+ *
  * Open brackets must be closed by the same type of brackets.
  * Open brackets must be closed in the correct order.
  * Every close bracket has a corresponding open bracket of the same type.
- * 
- * 
- * 
+ *
+ *
+ *
  * Example 1:
- * 
- * 
+ *
+ *
  * Input: s = "()"
- * 
+ *
  * Output: true
- * 
- * 
+ *
+ *
  * Example 2:
- * 
- * 
+ *
+ *
  * Input: s = "()[]{}"
- * 
+ *
  * Output: true
- * 
- * 
+ *
+ *
  * Example 3:
- * 
- * 
+ *
+ *
  * Input: s = "(]"
- * 
+ *
  * Output: false
- * 
- * 
+ *
+ *
  * Example 4:
- * 
- * 
+ *
+ *
  * Input: s = "([])"
- * 
+ *
  * Output: true
- * 
- * 
+ *
+ *
  * Example 5:
- * 
- * 
+ *
+ *
  * Input: s = "([)]"
- * 
+ *
  * Output: false
- * 
- * 
- * 
+ *
+ *
+ *
  * Constraints:
- * 
- * 
+ *
+ *
  * 1 <= s.length <= 10^4
  * s consists of parentheses only '()[]{}'.
- * 
- * 
+ *
+ *
  */
 
 // @lc code=start
@@ -82,7 +82,8 @@
 
 #define BLOCK 10000
 
-bool isValid(char *s) {
+bool isValid(char *s)
+{
 
     char *stack = malloc(5 * sizeof(char));
     unsigned stackDim = 0;
@@ -95,7 +96,7 @@ bool isValid(char *s) {
             {
                 stack = realloc(stack, (stackDim + BLOCK) * sizeof(char));
             }
-            
+
             stack[stackDim++] = *s;
         }
         else
@@ -113,7 +114,7 @@ bool isValid(char *s) {
             case '}':
                 expected = '{';
                 break;
-            
+
             default:
                 free(stack);
                 break;
@@ -124,21 +125,20 @@ bool isValid(char *s) {
                 free(stack);
                 return false;
             }
-            
+
             stackDim--;
         }
-        
+
         s++;
     }
-    
+
     free(stack);
-    
+
     if (stackDim != 0)
     {
         return false;
     }
-    
+
     return true;
 }
 // @lc code=end
-

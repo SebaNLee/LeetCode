@@ -10,18 +10,18 @@
  */
 #include <stddef.h>
 
-int * twoSum(int * nums, int numsSize, int target, int * returnSize)
+int *twoSum(int *nums, int numsSize, int target, int *returnSize)
 {
-    for(int i = 0; i < numsSize; i++)
+    for (int i = 0; i < numsSize; i++)
     {
-        for(int j = 0; j < numsSize; j++)
+        for (int j = 0; j < numsSize; j++)
         {
-            if(j != i)
+            if (j != i)
             {
-                if(nums[i] + nums[j] == target)
+                if (nums[i] + nums[j] == target)
                 {
-                    int * answer = malloc(2 * sizeof(int));
-                
+                    int *answer = malloc(2 * sizeof(int));
+
                     if (answer != NULL)
                     {
                         answer[0] = i;
@@ -39,4 +39,3 @@ int * twoSum(int * nums, int numsSize, int target, int * returnSize)
     return NULL;
 }
 // @lc code=end
-
